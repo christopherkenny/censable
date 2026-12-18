@@ -51,13 +51,14 @@ mem_build_dec(
 
 - groups:
 
-  defaults to `'all'`, which gets pop and vap. If `'pop'`, only gets
-  pop. If `'vap'`, only gets vap. Allows for analogous seven category
-  race with `'all7'`, `'pop7'`, and `'vap7'`. For counts for any part by
-  race, you can supply `ap:race`, where race is in
-  `c('black', 'white', 'aian', 'other', 'asian', 'nhpi')`. Anything that
-  can't be matched defaults to `'all'`, so you can pass `''` to get
-  `'all'`.
+  defaults to `'all'`, which gets pop and vap. If `'pop'`, gets 8
+  category population columns, as prefixed by `'pop_'`. If `'vap'`, only
+  gets the analogous voting age population data. Allows for seven
+  category race with similar use of `'all7'`, `'pop7'`, and `'vap7'`.For
+  counts for any part by race, you can supply `ap:race`, where race is
+  in `c('black', 'white', 'aian', 'other', 'asian', 'nhpi')`. Anything
+  that can't be matched defaults to `'all'`, so you can pass `''` to get
+  `'all'`. You can combine strings, such as `c('pop', 'vap7')`.
 
 ## Value
 

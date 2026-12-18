@@ -1,5 +1,12 @@
 # Changelog
 
+## censable 0.0.9
+
+- Fixes a bug in
+  [`build_dec()`](https://christopherkenny.github.io/censable/reference/build_dec.md)
+  which had a leftover `magrittr` placeholder `.`.
+  ([\#8](https://github.com/christopherkenny/censable/issues/8))
+
 ## censable 0.0.8
 
 CRAN release: 2025-09-01
