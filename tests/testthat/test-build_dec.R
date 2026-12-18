@@ -1,4 +1,4 @@
-test_that("build_dec works without geometry pop 2020", {1
+test_that("build_dec works without geometry pop 2020", {
   skip_if_no_token()
   act <- build_dec(geography = 'block', state = 'DE', groups = 'pop', year = 2020,
                    geometry = FALSE)

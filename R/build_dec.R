@@ -55,10 +55,14 @@
 #' @param county Optional. Name of county.  If not provided, returns blocks for the entire state.
 #' @param geometry Defaults to TRUE. Whether to return the geometry or not.
 #' @param year year, must be 2000, 2010, or 2020 (after August 2021)
-#' @param groups defaults to `'all'`, which gets pop and vap. If `'pop'`, only gets pop.
-#' If `'vap'`, only gets vap. Allows for analogous seven category race with `'all7'`, `'pop7'`, and `'vap7'`.
-#' For counts for any part by race, you can supply `ap:race`, where race is in `c('black', 'white', 'aian', 'other', 'asian', 'nhpi')`.
-#' Anything that can't be matched defaults to `'all'`, so you can pass `''` to get `'all'`.
+#' @param groups defaults to `'all'`, which gets pop and vap. If `'pop'`, gets 8
+#' category population columns, as prefixed by `'pop_'`. If `'vap'`, only gets
+#' the analogous voting age population data. Allows for seven category race with
+#' similar use of `'all7'`, `'pop7'`, and `'vap7'`.For counts for any part by race,
+#' you can supply `ap:race`, where race is in
+#' `c('black', 'white', 'aian', 'other', 'asian', 'nhpi')`. Anything that can't
+#' be matched defaults to `'all'`, so you can pass `''` to get `'all'`.
+#' You can combine strings, such as `c('pop', 'vap7')`.
 #'
 #' @return tibble with observations for each observation of the geography in the state
 #' or county. Data includes up to 2 sets of columns for each race or ethnicity category:
@@ -190,15 +194,17 @@ build_dec_ap <- function(geography, state, county = NULL, geometry = FALSE,
   out <- lapply(
     seq_along(vars), function(i) {
       x <- noms[i]
-      get_census_api(
+      tb <- get_census_api(
         geography = geography, state = state,
         year = year, county = county,
         variables = vars[[i]],
         tab = 'dec/pl'
-      ) |>
-        dplyr::transmute(
+      )
+      tb <- tb |>
+        dplyr::mutate(
           GEOID = GEOID,
-          {{ x }} := rowSums(dplyr::select(dplyr::as_tibble(.), dplyr::starts_with('P')), na.rm = TRUE)
+          {{ x }} := rowSums(dplyr::select(dplyr::as_tibble(tb), dplyr::starts_with('P')), na.rm = TRUE),
+          .keep = 'none'
         )
     }
   )

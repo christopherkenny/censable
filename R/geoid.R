@@ -41,19 +41,19 @@ breakdown_geoid <- function(.data, GEOID = 'GEOID', area_type = 'spine') {
                                      .after = GEOID)
     if (len >= 5) {
       .data <- .data |> dplyr::mutate(county = stringr::str_sub({{ GEOID }}, 3, 5),
-                                       .after = .data$state)
+                                       .after = 'state')
     }
     if (len >= 11) {
       .data <- .data |> dplyr::mutate(tract = stringr::str_sub({{ GEOID }}, 6, 11),
-                                       .after = .data$county)
+                                       .after = 'county')
     }
     if (len >= 12) {
       .data <- .data |> dplyr::mutate(block_group = stringr::str_sub({{ GEOID }}, 12, 12),
-                                       .after = .data$tract)
+                                       .after = 'tract')
     }
     if (len >= 15) {
       .data <- .data |> dplyr::mutate(block = stringr::str_sub({{ GEOID }}, 12, 15),
-                                       .after = .data$block_group)
+                                       .after = 'block_group')
     }
   } else if (area_type == 'shd') {
     .data <- .data |> dplyr::mutate(state = stringr::str_sub({{ GEOID }}, 1, 2),

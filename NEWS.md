@@ -1,3 +1,7 @@
+# censable 0.0.9
+
+* Fixes a bug in `build_dec()` which had a leftover `magrittr` placeholder `.`. (#8)
+
 # censable 0.0.8
 
 * Fixes issue where `build_dec()` would fail for blocks in 2010.

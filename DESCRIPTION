@@ -1,7 +1,7 @@
 Package: censable
 Title: Making Census Data More Usable
-Version: 0.0.8
-Authors@R: 
+Version: 0.0.9
+Authors@R:
     person(given = "Christopher T.",
            family = "Kenny",
            role = c("aut", "cre"),
@@ -9,20 +9,19 @@ Authors@R:
            comment = c(ORCID = "0000-0002-9386-6860"))
 URL: https://christophertkenny.com/censable/, https://github.com/christopherkenny/censable
 BugReports: https://github.com/christopherkenny/censable/issues
-Description: Creates a common framework for organizing, naming, and gathering 
-    population, age, race, and ethnicity data from the Census Bureau. Accesses 
-    the API <https://www.census.gov/data/developers/data-sets.html>. Provides 
+Description: Creates a common framework for organizing, naming, and gathering
+    population, age, race, and ethnicity data from the Census Bureau. Accesses
+    the API <https://www.census.gov/data/developers/data-sets.html>. Provides
     tools for adding information to existing data to line up with Census data.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
-Suggests: 
+Suggests:
     roxygen2,
     spelling,
     testthat (>= 3.0.0)
-Imports: 
+Imports:
     dplyr (>= 1.0.4),
     rlang (>= 0.4.11),
     sf (>= 1.0.0),
@@ -33,8 +32,9 @@ Imports:
     censusapi,
     methods,
     tinytiger
-Depends: 
+Depends:
     R (>= 4.1.0)
 Config/testthat/edition: 3
 Config/Needs/website: christopherkenny/ctktemplate
 Language: en-US
+Config/roxygen2/version: 8.0.0

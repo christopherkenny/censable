@@ -98,7 +98,7 @@ Currently valid options for \code{geography}:
 }
 }
 \examples{
-\dontshow{if (has_census_key()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (has_census_key()) withAutoprint(\{ # examplesIf}
 # uses the Census API
 tb <- build_acs(geography = 'tract', state = 'NY', county = 'Rockland', geometry = TRUE)
 \dontshow{\}) # examplesIf}

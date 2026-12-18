@@ -34,10 +34,14 @@ mem_build_dec(
 
 \item{year}{year, must be 2000, 2010, or 2020 (after August 2021)}
 
-\item{groups}{defaults to \code{'all'}, which gets pop and vap. If \code{'pop'}, only gets pop.
-If \code{'vap'}, only gets vap. Allows for analogous seven category race with \code{'all7'}, \code{'pop7'}, and \code{'vap7'}.
-For counts for any part by race, you can supply \code{ap:race}, where race is in \code{c('black', 'white', 'aian', 'other', 'asian', 'nhpi')}.
-Anything that can't be matched defaults to \code{'all'}, so you can pass \code{''} to get \code{'all'}.}
+\item{groups}{defaults to \code{'all'}, which gets pop and vap. If \code{'pop'}, gets 8
+category population columns, as prefixed by \code{'pop_'}. If \code{'vap'}, only gets
+the analogous voting age population data. Allows for seven category race with
+similar use of \code{'all7'}, \code{'pop7'}, and \code{'vap7'}.For counts for any part by race,
+you can supply \code{ap:race}, where race is in
+\code{c('black', 'white', 'aian', 'other', 'asian', 'nhpi')}. Anything that can't
+be matched defaults to \code{'all'}, so you can pass \code{''} to get \code{'all'}.
+You can combine strings, such as \code{c('pop', 'vap7')}.}
 }
 \value{
 tibble with observations for each observation of the geography in the state
@@ -97,7 +101,7 @@ Currently valid options for \code{geography}:
 }
 
 \examples{
-\dontshow{if (has_census_key()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (has_census_key()) withAutoprint(\{ # examplesIf}
 # uses the Census API
 tb <- build_dec(geography = 'block', state = 'NY', county = 'Rockland', geometry = TRUE)
 \dontshow{\}) # examplesIf}

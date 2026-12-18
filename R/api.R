@@ -95,7 +95,7 @@ fetch_api_vars_ap <- function(year, group, race) {
       .env$group == .data$group,
       .env$race == .data$race
     ) |>
-    dplyr::pull(.data$vars) |>
+    dplyr::pull('vars') |>
     unlist()
 }
 
@@ -113,7 +113,7 @@ get_census_api <- function(geography, year, state, county = NULL,
     fp <- match_fips(state)
     counties <- censable::fips_2010 |>
       dplyr::filter(.data$state == fp) |>
-      dplyr::pull(.data$county)
+      dplyr::pull('county')
 
     out <- lapply(counties, function(ct) {
       rg <- format_regions(geography, state, ct, decade = year - (year %% 10))
@@ -147,7 +147,7 @@ get_census_api <- function(geography, year, state, county = NULL,
     names(out)[which(!is.na(match(names(out), variables)))] <- names(variables)[stats::na.omit(match(names(out), variables))]
   }
   out <- out |>
-    dplyr::relocate(GEOID = .data$GEO_ID) |>
+    dplyr::relocate(GEOID = 'GEO_ID') |>
     dplyr::mutate(GEOID = stringr::str_sub(GEOID, start = 10))
 
   out
@@ -199,7 +199,7 @@ get_geometry <- function(geography, ...) {
     dplyr::rename_with(.fn = function(x) stringr::str_sub(x, end = -3),
                        .cols = dplyr::any_of(c('GEOID20', 'GEOID10', 'GEOID00'))) |>
     dplyr::rename_with(.fn = function(x) stringr::str_replace(x, 'BLKIDFP00', 'GEOID')) |>
-    dplyr::select(.data$GEOID, .data$geometry)
+    dplyr::select('GEOID', 'geometry')
 
 }
 

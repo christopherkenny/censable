@@ -13,7 +13,7 @@
 #' data('stata')
 #' stata |> join_abb_name(name)
 join_abb_name <- function(.data, .name) {
-  st <- censable::stata |> dplyr::select(.data$name, .data$abb)
+  st <- censable::stata |> dplyr::select('name', 'abb')
   by_char <- 'name'
   names(by_char) <- rlang::as_name(rlang::enquo(.name))
 
@@ -36,7 +36,7 @@ join_abb_name <- function(.data, .name) {
 #' data('stata')
 #' stata |> join_fips_name(name)
 join_fips_name <- function(.data, .name) {
-  st <- censable::stata |> dplyr::select(.data$name, .data$fips)
+  st <- censable::stata |> dplyr::select('name', 'fips')
   by_char <- 'name'
   names(by_char) <- rlang::as_name(rlang::enquo(.name))
 
@@ -58,7 +58,7 @@ join_fips_name <- function(.data, .name) {
 #' data('stata')
 #' stata |> join_ansi_name(name)
 join_ansi_name <- function(.data, .name) {
-  st <- censable::stata |> dplyr::select(.data$name, .data$ansi)
+  st <- censable::stata |> dplyr::select('name', 'ansi')
   by_char <- 'name'
   names(by_char) <- rlang::as_name(rlang::enquo(.name))
 
@@ -80,7 +80,7 @@ join_ansi_name <- function(.data, .name) {
 #' data('stata')
 #' stata |> join_name_abb(abb)
 join_name_abb <- function(.data, .abb) {
-  st <- censable::stata |> dplyr::select(.data$name, .data$abb)
+  st <- censable::stata |> dplyr::select('name', 'abb')
   by_char <- 'abb'
   names(by_char) <- rlang::as_name(rlang::enquo(.abb))
 
@@ -103,7 +103,7 @@ join_name_abb <- function(.data, .abb) {
 #' data('stata')
 #' stata |> join_fips_abb(abb)
 join_fips_abb <- function(.data, .abb) {
-  st <- censable::stata |> dplyr::select(.data$fips, .data$abb)
+  st <- censable::stata |> dplyr::select('fips', 'abb')
   by_char <- 'abb'
   names(by_char) <- rlang::as_name(rlang::enquo(.abb))
 
@@ -125,7 +125,7 @@ join_fips_abb <- function(.data, .abb) {
 #' data('stata')
 #' stata |> join_ansi_abb(abb)
 join_ansi_abb <- function(.data, .abb) {
-  st <- censable::stata |> dplyr::select(.data$ansi, .data$abb)
+  st <- censable::stata |> dplyr::select('ansi', 'abb')
   by_char <- 'abb'
   names(by_char) <- rlang::as_name(rlang::enquo(.abb))
 
@@ -148,7 +148,7 @@ join_ansi_abb <- function(.data, .abb) {
 #' data('stata')
 #' stata |> join_abb_ansi(ansi)
 join_abb_ansi <- function(.data, .ansi) {
-  st <- censable::stata |> dplyr::select(.data$ansi, .data$abb)
+  st <- censable::stata |> dplyr::select('ansi', 'abb')
   by_char <- 'ansi'
   names(by_char) <- rlang::as_name(rlang::enquo(.ansi))
 
@@ -170,7 +170,7 @@ join_abb_ansi <- function(.data, .ansi) {
 #' data('stata')
 #' stata |> join_name_ansi(name)
 join_name_ansi <- function(.data, .ansi) {
-  st <- censable::stata |> dplyr::select(.data$name, .data$ansi)
+  st <- censable::stata |> dplyr::select('name', 'ansi')
   by_char <- 'ansi'
   names(by_char) <- rlang::as_name(rlang::enquo(.ansi))
 
@@ -192,7 +192,7 @@ join_name_ansi <- function(.data, .ansi) {
 #' data('stata')
 #' stata |> join_fips_ansi(ansi)
 join_fips_ansi <- function(.data, .ansi) {
-  st <- censable::stata |> dplyr::select(.data$fips, .data$ansi)
+  st <- censable::stata |> dplyr::select('fips', 'ansi')
   by_char <- 'ansi'
   names(by_char) <- rlang::as_name(rlang::enquo(.ansi))
 
@@ -215,7 +215,7 @@ join_fips_ansi <- function(.data, .ansi) {
 #' data('stata')
 #' stata |> join_ansi_fips(fips)
 join_ansi_fips <- function(.data, .fips) {
-  st <- censable::stata |> dplyr::select(.data$fips, .data$ansi)
+  st <- censable::stata |> dplyr::select('fips', 'ansi')
   by_char <- 'fips'
   names(by_char) <- rlang::as_name(rlang::enquo(.fips))
 
@@ -237,7 +237,7 @@ join_ansi_fips <- function(.data, .fips) {
 #' data('stata')
 #' stata |> join_abb_fips(fips)
 join_abb_fips <- function(.data, .fips) {
-  st <- censable::stata |> dplyr::select(.data$fips, .data$abb)
+  st <- censable::stata |> dplyr::select('fips', 'abb')
   by_char <- 'fips'
   names(by_char) <- rlang::as_name(rlang::enquo(.fips))
 
@@ -260,7 +260,7 @@ join_abb_fips <- function(.data, .fips) {
 #' data('stata')
 #' stata |> join_name_fips(fips)
 join_name_fips <- function(.data, .fips) {
-  st <- censable::stata |> dplyr::select(.data$name, .data$fips)
+  st <- censable::stata |> dplyr::select('name', 'fips')
   by_char <- 'fips'
   names(by_char) <- rlang::as_name(rlang::enquo(.fips))
 
@@ -283,7 +283,7 @@ join_name_fips <- function(.data, .fips) {
 # #' data('stata')
 # #' censable::stata |> join_new_old(old)
 # join_new_old <- function(.data, .old) {
-#   st <- censable::stata |> dplyr::select(.data$new, .data$old)
+#   st <- censable::stata |> dplyr::select('new', 'old')
 #   by_char <- 'old'
 #   names(by_char) <- rlang::as_name(rlang::enquo(.old))
 #

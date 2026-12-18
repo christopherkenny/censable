@@ -7,4 +7,4 @@
 ## usethis namespace: end
 NULL
 
-globalVariables(c('GEOID', '.'))
+globalVariables(c('GEOID'))
